@@ -39,6 +39,7 @@
   let signatureData = '', signatureFor = '', signatureLoadId = 0;
   const photoSlots = Array.from({length:6}, () => ({data:'', original:'', turns:0, request:0, loading:false}));
   const maxPhotoDataLength = 220000;
+  labels.signature = 'Firma del promotor';
   labels.evidenceCount = 'Evidencia fotográfica';
   const includesEvidence = () => $('includeEvidence').value === 'yes';
   const evidenceCount = () => includesEvidence() ? Number($('evidenceCount').value) : 0;
@@ -59,6 +60,7 @@
     const result={};
     fields.forEach(id => { if (!$(id).value.trim()) result[id]=`Complete ${id==='dni' ? 'DNI' : labels[id].toLowerCase()}.`; });
     if ($('promoter').value && !promoters.includes($('promoter').value)) result.promoter='Seleccione al promotor del listado.';
+    if (!signatureData || signatureFor!==$('promoter').value) result.signature='Cargue la firma del promotor seleccionado.';
     if (!Object.hasOwn(recommendations,$('recommendation').value)) result.recommendation='Seleccione Priorizar o No priorizar.';
     if ($('dni').value && !/^[0-9]{8}$/.test($('dni').value)) result.dni='El DNI debe tener exactamente 8 dígitos.';
     if ($('age').validity.badInput || ($('age').value && !/^\d+$/.test($('age').value))) result.age='Ingrese una edad válida en años enteros.';
@@ -205,6 +207,7 @@
     if(!file)return;
     const message=$('signature-status');message.className='field-help';
     if(!promoters.includes(promoter))return;
+    signatureData='';signatureFor='';syncSignature();update();
     if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>2*1024*1024) {
       message.textContent='Seleccione una imagen PNG, JPG o WebP de hasta 2 MB.';message.className='field-error';$('signature').value='';return;
     }

@@ -128,6 +128,7 @@
     personSection.hidden = personSection.disabled = denied;
     byId('third-annex-checks').hidden = field('annex2').disabled = field('annex3').disabled = denied;
     signatureInput.disabled = !field('responsible').value;
+    signatureInput.setCustomValidity(signature ? '' : 'Cargue la firma del promotor seleccionado.');
     signaturePreview.hidden = !signature;
     const image = signaturePreview.querySelector('img');
     if (signature) image.src = signature;
@@ -160,6 +161,8 @@
     const file = signatureInput.files[0];
     if (!file) return;
     const request = ++signatureRequest;
+    signature = '';
+    update();
     signatureStatus.textContent = 'Cargando firma…';
     try {
       if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) {

@@ -44,7 +44,7 @@
             <div class="field"><label for="reportNumber">Número de informe <span>*</span></label><input id="reportNumber" name="reportNumber" type="text" placeholder="Ej. 025-2026" required aria-describedby="reportNumber-error"><span class="field-error" id="reportNumber-error"></span></div>
             <div class="field"><label for="fileNumber">Número de expediente <span>*</span></label><input id="fileNumber" name="fileNumber" type="text" placeholder="Número de expediente" required aria-describedby="fileNumber-error"><span class="field-error" id="fileNumber-error"></span></div>
             <div class="field"><label for="reportDate">Fecha del informe <span>*</span></label><div class="date-input"><input id="reportDate" name="reportDate" type="text" inputmode="numeric" maxlength="10" placeholder="dd/mm/yyyy" required aria-describedby="reportDate-error"><button type="button" class="calendar-trigger" data-date="reportDate" aria-label="Elegir fecha del informe" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg></button></div><span class="field-error" id="reportDate-error"></span></div>
-            <div class="field full-width signature-field"><label for="signature">Firma del promotor (opcional)</label><input id="signature" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="signature-help signature-status" disabled><span id="signature-help" class="field-help">Seleccione al promotor y cargue una imagen PNG, JPG o WebP, de hasta 2 MB.</span><span id="signature-status" class="field-help" role="status"></span><div id="signature-preview-wrap" class="signature-preview-wrap" hidden><img id="signature-preview" alt="Vista previa de la firma"><button type="button" id="remove-signature" class="button button-quiet">QUITAR FIRMA</button></div></div>
+            <div class="field full-width signature-field"><label for="signature">Firma del promotor <span>*</span></label><input id="signature" aria-required="true" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="signature-help signature-status signature-error" disabled><span id="signature-error" class="field-error"></span><span id="signature-help" class="field-help">Seleccione al promotor y cargue una imagen PNG, JPG o WebP, de hasta 2 MB.</span><span id="signature-status" class="field-help" role="status"></span><div id="signature-preview-wrap" class="signature-preview-wrap" hidden><img id="signature-preview" alt="Vista previa de la firma"><button type="button" id="remove-signature" class="button button-quiet">QUITAR FIRMA</button></div></div>
           </div>
         </fieldset>
         <fieldset class="evidence-fieldset">
@@ -121,8 +121,8 @@
               <div class="field"><label for="notice-report-date">Fecha del informe <span>*</span></label><input id="notice-report-date" type="date" max="9999-12-31" required></div>
               <div class="field"><label for="notice-case">Actuación realizada <span>*</span></label><select id="notice-case" required><option value="notice">Solo notificación</option><option value="deposit">Notificación y depósito</option></select></div>
               <div class="field full-width signature-field">
-                <label for="notice-signature">Firma del promotor (opcional)</label>
-                <input id="notice-signature" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="notice-signature-help notice-signature-status" disabled>
+                <label for="notice-signature">Firma del promotor <span>*</span></label>
+                <input id="notice-signature" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="notice-signature-help notice-signature-status" required disabled>
                 <span id="notice-signature-help" class="field-help">Seleccione al promotor y cargue una imagen PNG, JPG o WebP, de hasta 2 MB.</span>
                 <span id="notice-signature-status" class="field-help" role="status"></span>
                 <div id="notice-signature-preview-wrap" class="signature-preview-wrap" hidden>
@@ -238,8 +238,8 @@
               <label>Número de expediente<input name="file"  required></label>
               <label>Fecha del informe<input name="date" type="date" required></label>
               <div class="field full-width signature-field">
-                <label for="third-signature">Firma del promotor (opcional)</label>
-                <input id="third-signature" name="signature" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="third-signature-help third-signature-status" disabled>
+                <label for="third-signature">Firma del promotor <span>*</span></label>
+                <input id="third-signature" name="signature" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="third-signature-help third-signature-status" required disabled>
                 <span id="third-signature-help" class="field-help">Seleccione al promotor y cargue una imagen PNG, JPG o WebP de hasta 2 MB.</span>
                 <span id="third-signature-status" class="field-help" role="status"></span>
                 <div id="third-signature-preview" class="signature-preview-wrap" hidden><img alt="Vista previa de la firma"><button id="third-signature-remove" type="button" class="button button-quiet">QUITAR FIRMA</button></div>

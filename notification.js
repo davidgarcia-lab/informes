@@ -178,6 +178,7 @@
       : 'Anexo 1 · Carta firmada por quien recibió *';
     field('extra-field').hidden = field('extra-photos').disabled = !hasRefusal();
     signatureInput.disabled = !field('promoter').value;
+    signatureInput.setCustomValidity(signature ? '' : 'Cargue la firma del promotor seleccionado.');
     field('signature-preview-wrap').hidden = !signature;
     if (signature) field('signature-preview').src = signature;
     else field('signature-preview').removeAttribute('src');
@@ -229,6 +230,8 @@
     const file = signatureInput.files[0];
     if (!file || signatureInput.disabled) return;
     const request = ++signatureRequest;
+    signature = '';
+    update();
     signatureStatus.className = 'field-help';
     signatureStatus.textContent = 'Cargando firma…';
     try {

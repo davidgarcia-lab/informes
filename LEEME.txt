@@ -25,5 +25,5 @@ No requiere instalación de paquetes, compilación ni base de datos.
 DATOS
 El formulario y la firma se procesan en el navegador. Los datos de una visita
 no forman parte de estos archivos exportados ni se envían a servidores.
-La impresión incluye el expediente, el encabezado institucional, la firma opcional
+La impresión incluye el expediente, el encabezado institucional, la firma obligatoria
 y la numeración de páginas. Al guardar como PDF se propone el nombre del informe.
